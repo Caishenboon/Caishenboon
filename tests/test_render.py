@@ -2,15 +2,24 @@
 import xml.etree.ElementTree as ET
 
 import pytest
+import yaml
 
 from terminal import config, readme, render, theme
 
 
 @pytest.fixture
-def cfg(monkeypatch):
+def cfg(monkeypatch, tmp_path):
     monkeypatch.setenv("GITHUB_REPOSITORY", "octo/profile-terminal")
     monkeypatch.setenv("GITHUB_REPOSITORY_OWNER", "octo")
-    return config.load("profile.yml")
+    # Keep the upstream demo scenario independent of the deployed profile.
+    sample = config.load("profile.yml")
+    sample.update(demo="auto", github_user="", accent="")
+    sample["work"]["repos"] = [
+        {"repo": name} for name in ("tickstore", "fillsim", "alphalab", "bookviz")
+    ]
+    fixture = tmp_path / "showcase.yml"
+    fixture.write_text(yaml.safe_dump(sample))
+    return config.load(fixture)
 
 
 def test_demo_resolves_for_showcase_repo(cfg):
@@ -41,3 +50,12 @@ def test_readme_references_every_tile(cfg):
     text = readme.build(cfg, use_snake=False)
     for name in ("hero", "key-0", "work-3", "regime", "risk", "derivatives", "activity", "grid", "recent"):
         assert f"/output/{name}.svg" in text
+
+
+def test_public_profile(monkeypatch):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "Caishenboon/Caishenboon")
+    c = config.load("profile.yml")
+    assert c["demo"] is False and c["flow"]["snake"] is False
+    text = readme.build(c, use_snake=False)
+    assert "Caishenboon/Caishenboon/output/hero.svg" in text
+    assert "/output/work-" not in text
