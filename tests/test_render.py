@@ -59,3 +59,20 @@ def test_public_profile(monkeypatch):
     text = readme.build(c, use_snake=False)
     assert "Caishenboon/Caishenboon/output/hero.svg" in text
     assert "/output/work-" not in text
+
+
+def test_featured_projects(monkeypatch, tmp_path):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "Caishenboon/Caishenboon")
+    c = config.load("profile.yml")
+    text = readme.build(c, use_snake=False)
+    renderer = render.Renderer(c, tmp_path, offline=True)
+    monkeypatch.setattr(renderer, "github", lambda: None)
+    renderer.run()
+    assert text.index("?tab=repositories") < text.index("/RFE") < text.index("/a9-devstack") < text.index("strip-lab")
+    for i, (repo, version) in enumerate([("RFE", "v0.1.0"), ("a9-devstack", "v1.0.0")]):
+        assert text.count(f'href="https://github.com/Caishenboon/{repo}"') == 1
+        assert f'href="https://github.com/Caishenboon/{repo}"><img ' in text
+        assert f'alt="{c["links"][i]["title"]}:' in text
+        assert version in (tmp_path / f"key-{i}.svg").read_text()
+    assert "billpwchan/profile-terminal" in text and "Caishenboon/Trikala" in text
+    assert "</p>" not in text.split("strip-lab")[0]

@@ -15,7 +15,7 @@ def build(cfg, use_snake):
     user = cfg["github_user"]
     ident = cfg["identity"]
     hero_alt = f"{ident['name']}, {ident['role']}. " + "; ".join(f"{c}: {v}" for c, v in ident["rows"])
-    home = next((ln["url"] for ln in cfg["links"] if ln.get("url", "").startswith("http")), f"https://github.com/{user}")
+    home = f"https://github.com/{user}?tab=repositories"
     lines = [_a(home, _img(base, "hero", hero_alt))]
     links = cfg["links"][:5]
     width = f"{100 / len(links):g}%" if links else "20%"
@@ -45,4 +45,7 @@ def build(cfg, use_snake):
     lines.append(_img(base, "activity", "Commit volume profile by hour and weekday"))
     lines.append(_img(base, "snake" if use_snake else "grid", "Contribution grid"))
     lines.append(_a(f"https://github.com/{user}?tab=repositories&sort=updated", _img(base, "recent", "Recently pushed repositories")))
+    footer = [_a(url, html.escape(label)) for label, url in cfg.get("footer", [])]
+    if footer:
+        lines.append('</p>\n<p align="center">' + " · ".join(footer))
     return '<p align="center">\n' + "\n".join(lines) + "\n</p>\n"

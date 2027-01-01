@@ -15,9 +15,19 @@ identity:
     - [SIM, "Simulated execution → post-trade review"]
 
 links:
-  - { code: GH, auto: github }
-  - { code: SRC, title: Trikala, sub: Public repository, url: "https://github.com/Caishenboon/Trikala" }
-  - { code: UI, title: Profile Terminal, sub: billpwchan, url: "https://github.com/billpwchan/profile-terminal" }
+  - code: RFE
+    title: Replaceability-first Engineering
+    sub: "v0.1.0 · Engineering method & local examples"
+    url: https://github.com/Caishenboon/RFE
+  - code: A9
+    title: A9 DevStack
+    sub: "v1.0.0 · First RFE reference implementation"
+    url: https://github.com/Caishenboon/a9-devstack
+
+footer:
+  - [Trikala, "https://github.com/Caishenboon/Trikala"]
+  - [Followers, "https://github.com/Caishenboon?tab=followers"]
+  - [Profile Terminal by billpwchan, "https://github.com/billpwchan/profile-terminal"]
 
 work:
   status: "A9Quant"

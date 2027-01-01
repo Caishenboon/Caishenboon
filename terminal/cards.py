@@ -45,7 +45,12 @@ def keycap(code, title, sub, pos, n, accent=None):
          f'<text x="{x0 + 12 + cw / 2:.1f}" y="30" class="m b" font-size="10.5" fill="{T["ink"]}" text-anchor="middle">{esc(code)}</text>'
          f'<text x="{x0 + 12 + cw + 10:.1f}" y="24" class="m b" font-size="11.5" fill="{T["text"]}">{esc(title)}</text>'
          f'<text x="{x0 + 12 + cw + 10:.1f}" y="39" class="m" font-size="9.5" fill="{T["muted"]}">{esc(sub)}</text>']
-    return svg_doc(round(w), h, "".join(b), f"{title}: {sub}", inset=inset)
+    body = "".join(b)
+    if n == 2:
+        # Fill a 24px line box at a 352px content width without scaling the type.
+        h = 60
+        body = f'<g transform="translate(0 4)">{body}</g>'
+    return svg_doc(round(w), h, body, f"{title}: {sub}", inset=inset)
 
 
 def recent(repos, ago):

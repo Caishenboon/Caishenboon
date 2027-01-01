@@ -195,13 +195,18 @@ class Renderer:
             if visible:
                 self.write("recent", cards.recent(visible, lambda r: ago(data.parse_ts(r["pushedAt"]))))
             self.write("grid", cards.calendar_grid(days))
-            links = cfg["links"][:5]
-            for i, ln in enumerate(links):
-                if ln.get("auto") == "github":
-                    ln = dict(code="GH", title=f"{stars_total:,} stars", sub=f"{user['followers']['totalCount']:,} followers")
-                self.write(f"key-{i}", cards.keycap(ln["code"], ln["title"], ln.get("sub", ""), i, len(links)))
             self.write("strip-work", cards.strip("WORK", demo_note + cfg["work"]["status"]))
             self.write("strip-flow", cards.strip("FLOW", f"{demo_note}HOW I SHIP · {sum(year):,} CONTRIBUTIONS IN 12M"))
+
+        # Static project keys must refresh even if the GitHub feed is down.
+        links = cfg["links"][:5]
+        for i, ln in enumerate(links):
+            if ln.get("auto") == "github":
+                if not gh:
+                    continue
+                ln = dict(code="GH", title=f"{stars_total:,} stars", sub=f"{user['followers']['totalCount']:,} followers")
+            self.write(f"key-{i}", cards.keycap(ln["code"], ln["title"], ln.get("sub", ""), i, len(links)))
+
         self.write("strip-lab", cards.strip("LAB", f"{lab_status} · YAHOO · DERIBIT · HYPERLIQUID"))
 
         risk = {t["label"]: series[t["label"]] for t in tape_cfg if t.get("risk") and t["label"] in series}
