@@ -24,11 +24,8 @@ links:
     sub: "v1.0.0 · First RFE reference implementation"
     url: https://github.com/Caishenboon/a9-devstack
 
-footer:
-  - [Trikala, "https://github.com/Caishenboon/Trikala"]
-  - [Followers, "https://github.com/Caishenboon?tab=followers"]
-  - [Profile Terminal by billpwchan, "https://github.com/billpwchan/profile-terminal"]
-
+# Based on Profile Terminal by billpwchan (https://github.com/billpwchan/profile-terminal).
+# Copyright (c) 2026 profile-terminal contributors. See LICENSE for the MIT terms.
 work:
   status: "A9Quant"
   repos: []

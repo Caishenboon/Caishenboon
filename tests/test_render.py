@@ -74,5 +74,6 @@ def test_featured_projects(monkeypatch, tmp_path):
         assert f'href="https://github.com/Caishenboon/{repo}"><img ' in text
         assert f'alt="{c["links"][i]["title"]}:' in text
         assert version in (tmp_path / f"key-{i}.svg").read_text()
-    assert "billpwchan/profile-terminal" in text and "Caishenboon/Trikala" in text
+    assert text.count("</p>") == 1
+    assert text.rstrip().endswith('alt="Recently pushed repositories" width="100%"></a>\n</p>')
     assert "</p>" not in text.split("strip-lab")[0]

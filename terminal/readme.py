@@ -45,7 +45,4 @@ def build(cfg, use_snake):
     lines.append(_img(base, "activity", "Commit volume profile by hour and weekday"))
     lines.append(_img(base, "snake" if use_snake else "grid", "Contribution grid"))
     lines.append(_a(f"https://github.com/{user}?tab=repositories&sort=updated", _img(base, "recent", "Recently pushed repositories")))
-    footer = [_a(url, html.escape(label)) for label, url in cfg.get("footer", [])]
-    if footer:
-        lines.append('</p>\n<p align="center">' + " · ".join(footer))
     return '<p align="center">\n' + "\n".join(lines) + "\n</p>\n"

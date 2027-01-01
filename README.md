@@ -10,5 +10,3 @@
 <img src="https://raw.githubusercontent.com/Caishenboon/Caishenboon/output/grid.svg" alt="Contribution grid" width="100%">
 <a href="https://github.com/Caishenboon?tab=repositories&amp;sort=updated"><img src="https://raw.githubusercontent.com/Caishenboon/Caishenboon/output/recent.svg" alt="Recently pushed repositories" width="100%"></a>
 </p>
-<p align="center"><a href="https://github.com/Caishenboon/Trikala">Trikala</a> · <a href="https://github.com/Caishenboon?tab=followers">Followers</a> · <a href="https://github.com/billpwchan/profile-terminal">Profile Terminal by billpwchan</a>
-</p>
